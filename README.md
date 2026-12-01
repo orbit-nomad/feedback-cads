@@ -179,7 +179,7 @@ The shortest GPU-free check does not require model weights or the generated
 image archive:
 
 ```bash
-git clone https://github.com/huhu3126137582-design/feedback-cads.git
+git clone https://github.com/orbit-nomad/feedback-cads.git
 cd feedback-cads
 python -m venv .venv
 source .venv/bin/activate
