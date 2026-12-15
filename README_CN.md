@@ -116,6 +116,31 @@
 
 不同于对所有提示词使用固定条件噪声强度 $`\rho`$ 的开环策略，Feedback-CADS 在现有批处理 SD v1.5 前向传播中在线计算组内多样性信号，并通过**一步延迟的比例控制器**动态更新下一步噪声强度 $`\rho`$。
 
+### 系统框架图
+
+下图展示了完整的免训练闭环条件退火架构，采用 **LaTeX / TikZ** 搭配定制矢量图标绘制（可编辑源码 [`framework.tex`](https://github.com/orbit-nomad/feedback-cads/blob/assets/framework.tex) 与矢量版 [`framework.pdf`](https://github.com/orbit-nomad/feedback-cads/blob/assets/framework.pdf) 独立托管于 [`assets`](https://github.com/orbit-nomad/feedback-cads/tree/assets) 分支）。
+
+<div align="center">
+  <a href="https://github.com/orbit-nomad/feedback-cads/blob/assets/framework.pdf">
+    <img src="https://github.com/orbit-nomad/feedback-cads/blob/assets/framework.png?raw=true" alt="Feedback-CADS LaTeX 框架架构图" width="100%">
+  </a>
+</div>
+
+<details>
+<summary><strong>重新编译 LaTeX 架构图</strong></summary>
+
+```bash
+git checkout assets
+pdflatex -interaction=nonstopmode framework.tex
+gs -dSAFER -dBATCH -dNOPAUSE -sDEVICE=png16m -r300 \
+   -dTextAlphaBits=4 -dGraphicsAlphaBits=4 \
+   -sOutputFile=framework.png framework.pdf
+```
+
+</details>
+
+<br/>
+
 <div align="center">
   <a href="results/publication/project_figures/fig1_feedback_cads_method.pdf">
     <img src="results/publication/project_figures/fig1_feedback_cads_method.png" alt="图 1：免训练闭环条件退火方法示意图" width="96%">
@@ -314,7 +339,7 @@ python scripts/feedback_cads_cli.py data build-coco-splits
 ## 仓库结构
 
 ```text
-feedback-cads/（README 横幅资源独立托管于 `assets` 分支）
+feedback-cads/（README 横幅与 LaTeX 架构图独立托管于 `assets` 分支）
 ├── configs/                    # 冻结的实验与评测协议配置
 ├── data/                       # 哈希冻结的 COCO-Dev-50 / COCO-Test-500 提示词清单
 ├── results/                    # 适配 Git 的数值证据包与论文级图表

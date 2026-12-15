@@ -116,6 +116,31 @@ Exact tables, all 2,000 method-prompt measurements, bootstrap records, parameter
 
 Rather than applying a fixed condition-noise strength $`\rho`$ to every prompt, Feedback-CADS observes within-prompt diversity online from the existing batched SD v1.5 forward pass and adjusts $`\rho`$ via a one-step-delayed proportional controller.
 
+### Framework Architecture
+
+The diagram below depicts the complete training-free closed-loop condition-annealing architecture — crafted in LaTeX/TikZ with custom vector icons ([`framework.tex`](https://github.com/orbit-nomad/feedback-cads/blob/assets/framework.tex) / [`framework.pdf`](https://github.com/orbit-nomad/feedback-cads/blob/assets/framework.pdf) on the [`assets`](https://github.com/orbit-nomad/feedback-cads/tree/assets) branch).
+
+<div align="center">
+  <a href="https://github.com/orbit-nomad/feedback-cads/blob/assets/framework.pdf">
+    <img src="https://github.com/orbit-nomad/feedback-cads/blob/assets/framework.png?raw=true" alt="Feedback-CADS LaTeX Framework Architecture" width="100%">
+  </a>
+</div>
+
+<details>
+<summary><strong>Recompile the LaTeX Architecture Diagram</strong></summary>
+
+```bash
+git checkout assets
+pdflatex -interaction=nonstopmode framework.tex
+gs -dSAFER -dBATCH -dNOPAUSE -sDEVICE=png16m -r300 \
+   -dTextAlphaBits=4 -dGraphicsAlphaBits=4 \
+   -sOutputFile=framework.png framework.pdf
+```
+
+</details>
+
+<br/>
+
 <div align="center">
   <a href="results/publication/project_figures/fig1_feedback_cads_method.pdf">
     <img src="results/publication/project_figures/fig1_feedback_cads_method.png" alt="Fig. 1: Training-free closed-loop condition annealing diagram" width="96%">
@@ -314,7 +339,7 @@ The final local delivery audit passed all **77 tests**, reproduced all **10,000 
 ## Repository Structure
 
 ```text
-feedback-cads/ (README banners are hosted on the `assets` branch)
+feedback-cads/ (README banners & LaTeX framework diagram are hosted on the `assets` branch)
 ├── configs/                    # Frozen experiment and evaluation protocols
 ├── data/                       # Hash-frozen COCO-Dev-50 / COCO-Test-500 prompt manifests
 ├── results/                    # Git-friendly numerical evidence & publication figures
