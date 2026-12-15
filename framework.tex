@@ -1,0 +1,247 @@
+\documentclass[border=14pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric}
+
+% Palette: refined ICLR/Nature academic slate + clean diffusion control accents
+\definecolor{CanvasBg}{HTML}{FAFBFC}
+\definecolor{HeaderBg}{HTML}{0F172A}
+\definecolor{HeaderAccent}{HTML}{38BDF8}
+\definecolor{TextDark}{HTML}{0F172A}
+\definecolor{TextMuted}{HTML}{475569}
+\definecolor{BorderLight}{HTML}{CBD5E1}
+
+\definecolor{CobaltFill}{HTML}{EFF6FF}
+\definecolor{CobaltStroke}{HTML}{2563EB}
+\definecolor{CobaltBadge}{HTML}{1D4ED8}
+
+\definecolor{AmberFill}{HTML}{FFFBEB}
+\definecolor{AmberStroke}{HTML}{D97706}
+\definecolor{AmberBadge}{HTML}{B45309}
+
+\definecolor{IndigoFill}{HTML}{EEF2FF}
+\definecolor{IndigoStroke}{HTML}{4F46E5}
+\definecolor{IndigoBadge}{HTML}{4338CA}
+
+\definecolor{TealFill}{HTML}{ECFEFF}
+\definecolor{TealStroke}{HTML}{0891B2}
+\definecolor{TealBadge}{HTML}{0E7490}
+
+\definecolor{EmeraldFill}{HTML}{ECFDF5}
+\definecolor{EmeraldStroke}{HTML}{059669}
+\definecolor{EmeraldBadge}{HTML}{047857}
+
+\definecolor{VioletFill}{HTML}{F5F3FF}
+\definecolor{VioletStroke}{HTML}{7C3AED}
+\definecolor{VioletBadge}{HTML}{6D28D9}
+
+\definecolor{CoralFill}{HTML}{FFF1F2}
+\definecolor{CoralStroke}{HTML}{E11D48}
+\definecolor{CoralBadge}{HTML}{BE123C}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily,
+    card/.style={
+        rectangle, rounded corners=7pt, draw=#1, fill=white,
+        line width=1.15pt, inner sep=8pt, align=left
+    },
+    pill/.style={
+        rectangle, rounded corners=4pt, fill=#1, text=white,
+        font=\sffamily\bfseries\scriptsize, inner xsep=6.5pt, inner ysep=2.8pt
+    },
+    flow/.style={
+        -{Stealth[length=6.5pt,width=5pt]}, line width=1.3pt, draw=#1, rounded corners=6pt
+    },
+    dflow/.style={
+        -{Stealth[length=6pt,width=4.8pt]}, line width=1.25pt, dashed, draw=#1, rounded corners=6pt
+    },
+    elabel/.style={
+        rectangle, rounded corners=3pt, fill=white, draw=BorderLight,
+        line width=0.6pt, font=\sffamily\scriptsize\bfseries, text=TextMuted,
+        inner xsep=5pt, inner ysep=2pt
+    }
+]
+
+% ================= OUTER CANVAS =================
+\fill[CanvasBg, rounded corners=12pt] (-0.6,-13.65) rectangle (24.4, 2.45);
+\draw[BorderLight, line width=0.9pt, rounded corners=12pt] (-0.6,-13.65) rectangle (24.4, 2.45);
+
+% ================= HEADER BAR =================
+\fill[HeaderBg, rounded corners=8pt] (0.0, 0.85) rectangle (23.8, 2.05);
+\node[anchor=west, text=white, font=\sffamily\bfseries\Large] at (0.55, 1.58)
+    {Feedback-CADS \textcolor{HeaderAccent}{\textbar} Training-Free Closed-Loop Condition Annealing};
+\node[anchor=west, text=BorderLight, font=\sffamily\footnotesize] at (0.55, 1.12)
+    {Stable Diffusion v1.5 $\cdot$ DDIM-50 ($K{=}8$ Candidates/Prompt) $\cdot$ Zero Extra UNet Passes $\cdot$ One-Step-Delayed Proportional Control};
+\node[anchor=east, rectangle, rounded corners=5pt, fill=EmeraldBadge, text=white,
+      font=\sffamily\bfseries\small, inner xsep=10pt, inner ysep=5pt] at (23.35, 1.45)
+    {50 Batched UNet Calls};
+
+% ================= LEFT COLUMN: INPUT PROMPT & SEEDS =================
+\node[card=CobaltStroke, minimum width=3.55cm, minimum height=4.75cm] (inputs) at (1.80, -2.25) {};
+\node[pill=CobaltBadge, anchor=north west] at ($(inputs.north west)+(0.20,-0.20)$) {INPUTS};
+\node[anchor=north] at ($(inputs.north)+(0,-0.78)$) {\includegraphics[width=1.18cm]{icons/prompt.png}};
+\node[anchor=north, font=\sffamily\bfseries\small, text=TextDark] at ($(inputs.north)+(0,-2.12)$) {Prompt \& Seeds};
+\node[anchor=north, align=center, font=\scriptsize, text=TextMuted, text width=3.05cm] at ($(inputs.north)+(0,-2.54)$)
+    {Text prompt $p$ via CLIP\\$\rightarrow$ clean $c_p$ \& $c_{\varnothing}$\\[5pt]
+    Paired initial latents\\$\{x_T^{(1)},\dots,x_T^{(8)}\}$\\[4pt]
+    \textcolor{CobaltBadge}{\bfseries Clean Unconditional}\\$c_{\varnothing}$ never perturbed};
+
+% ================= DDIM-50 FORWARD SAMPLING LOOP CONTAINER =================
+\node[rectangle, rounded corners=10pt, draw=IndigoStroke!65!white, fill=IndigoFill!40!white,
+      line width=1.1pt, dashed, minimum width=15.35cm, minimum height=4.75cm] (fwdloop) at (12.05, -2.25) {};
+\node[pill=IndigoBadge, anchor=north west] at ($(fwdloop.north west)+(0.24,-0.18)$)
+    {FORWARD DENOISING STEP $i \in \{0,\dots,49\}$ (DDIM-50 $\cdot$ SINGLE BATCHED PASS)};
+
+% --- NODE 1: ADAPTIVE CONDITION ANNEALING ---
+\node[card=AmberStroke, minimum width=4.60cm, minimum height=3.65cm] (anneal) at (6.95, -2.55) {};
+\node[pill=AmberBadge, anchor=north west] at ($(anneal.north west)+(0.18,-0.18)$) {1 $\cdot$ CONDITION NOISE};
+\node[anchor=north east] at ($(anneal.north east)+(-0.18,-0.14)$) {\includegraphics[width=0.84cm]{icons/annealing.png}};
+\node[anchor=north west, font=\scriptsize, text=TextDark, text width=4.15cm] at ($(anneal.north west)+(0.20,-1.06)$) {
+    \textbf{\textcolor{AmberBadge}{Adaptive Pollution Strength}}\\[2pt]
+    $q_{p,i} = q^{\mathrm{cap}}_i \cdot \rho_{p,i}$\\[3pt]
+    $\tilde{c}_{p,i} = \mathrm{CADS}(c_p,\, q_{p,i})$\\
+    {\color{TextMuted}(variance-rescaled; $c_{\varnothing}$ clean)}\\[4pt]
+    $\bullet$ Active window: steps \textbf{0--29}\\
+    $\bullet$ Hard-zero clean: steps \textbf{30--49}
+};
+
+% --- NODE 2: BATCHED SD v1.5 UNET + CFG ---
+\node[card=IndigoStroke, minimum width=4.85cm, minimum height=3.65cm] (unet) at (12.25, -2.55) {};
+\node[pill=IndigoBadge, anchor=north west] at ($(unet.north west)+(0.18,-0.18)$) {2 $\cdot$ SD v1.5 UNET + CFG};
+\node[anchor=north east] at ($(unet.north east)+(-0.18,-0.14)$) {\includegraphics[width=0.84cm]{icons/unet.png}};
+\node[anchor=north west, font=\scriptsize, text=TextDark, text width=4.35cm] at ($(unet.north west)+(0.20,-1.06)$) {
+    \textbf{\textcolor{IndigoBadge}{Single Batched Forward Pass}}\\[2pt]
+    Evaluates $K{=}8$ latents jointly\\
+    with $[\tilde{c}_{p,i},\, c_{\varnothing}]$ (0 extra calls)\\[4pt]
+    $\bullet$ Guidance: $\Delta\epsilon_i = \epsilon_c - \epsilon_{\varnothing}$\\
+    $\bullet$ Clean pred: $\hat{x}_{0,i}(x_i, \epsilon_{\text{cfg}})$\\[3pt]
+    {\color{TextMuted}\texttt{src/feedback\_cads/pipeline.py}}
+};
+
+% --- NODE 3: DDIM LATENT UPDATE ---
+\node[card=TealStroke, minimum width=4.20cm, minimum height=3.65cm] (ddim) at (17.35, -2.55) {};
+\node[pill=TealBadge, anchor=north west] at ($(ddim.north west)+(0.18,-0.18)$) {3 $\cdot$ DDIM STEP};
+\node[anchor=north east] at ($(ddim.north east)+(-0.18,-0.14)$) {\includegraphics[width=0.82cm]{icons/ddim.png}};
+\node[anchor=north west, font=\scriptsize, text=TextDark, text width=3.70cm] at ($(ddim.north west)+(0.20,-1.06)$) {
+    \textbf{\textcolor{TealBadge}{Deterministic Transition}}\\[2pt]
+    $x_{i+1}^{(1..8)} = \mathrm{DDIM}(x_i, \epsilon_{\text{cfg}})$\\[5pt]
+    Advances all 8 candidates\\
+    without current-step rerun\\[5pt]
+    {\color{TextMuted}Repeats $i{=}0 \rightarrow 49$}
+};
+
+% ================= RIGHT COLUMN: OUTPUT GALLERY =================
+\node[card=EmeraldStroke, minimum width=3.55cm, minimum height=4.75cm] (output) at (22.02, -2.25) {};
+\node[pill=EmeraldBadge, anchor=north west] at ($(output.north west)+(0.20,-0.20)$) {OUTPUT};
+\node[anchor=north] at ($(output.north)+(0,-0.78)$) {\includegraphics[width=1.18cm]{icons/gallery.png}};
+\node[anchor=north, font=\sffamily\bfseries\small, text=TextDark] at ($(output.north)+(0,-2.12)$) {Diverse Group};
+\node[anchor=north, align=center, font=\scriptsize, text=TextMuted, text width=3.05cm] at ($(output.north)+(0,-2.54)$)
+    {VAE Decode ($512{\times}512$)\\8 candidates per prompt\\[5pt]
+    \textcolor{EmeraldBadge}{\bfseries Higher Diversity}\\
+    with preserved CLIP\\\& HPSv2.1 fidelity};
+
+% ================= BOTTOM CLOSED-LOOP FEEDBACK CONTAINER =================
+\node[rectangle, rounded corners=10pt, draw=CoralStroke!70!white, fill=CoralFill!38!white,
+      line width=1.1pt, dashed, minimum width=23.75cm, minimum height=5.40cm] (fbbox) at (11.90, -9.15) {};
+\node[pill=CoralBadge, anchor=north west] at ($(fbbox.north west)+(4.85,-0.18)$)
+    {TRAINING-FREE CLOSED-LOOP FEEDBACK CONTROLLER (ONLINE OBSERVATION $\rightarrow$ ONE-STEP-DELAYED UPDATE TO STEP $i{+}1$)};
+
+% --- FB STAGE A: ONLINE DIVERSITY SIGNALS ---
+\node[card=EmeraldStroke, minimum width=6.25cm, minimum height=4.22cm] (fb1) at (3.48, -9.46) {};
+\node[pill=EmeraldBadge, anchor=north west] at ($(fb1.north west)+(0.20,-0.18)$) {A $\cdot$ ONLINE DIVERSITY SIGNALS};
+\node[anchor=north east] at ($(fb1.north east)+(-0.18,-0.14)$) {\includegraphics[width=0.86cm]{icons/signals.png}};
+\node[anchor=north west, font=\scriptsize, text=TextDark, text width=5.75cm] at ($(fb1.north west)+(0.22,-1.08)$) {
+    \textbf{\textcolor{EmeraldBadge}{Zero-Cost Group Pairwise Cosine}} (\texttt{signals.py})\\[3pt]
+    Adaptive $8{\times}8$ spatial avg-pool in FP32 ($K{=}8$):\\
+    $D(u) = \dfrac{1}{\binom{K}{2}} \sum_{a<b} \dfrac{1 - \cos(u^{(a)}, u^{(b)})}{2}$\\[4pt]
+    $\bullet$ \textbf{Guidance:} $g_{p,i} = D(\Delta\epsilon_i)$ (steps $0\text{--}29$)\\
+    $\bullet$ \textbf{Clean latent:} $z_{p,i} = D(\hat{x}_{0,i})$ (progress $\ge 0.20$, step 10)
+};
+
+% --- FB STAGE B: FROZEN A* REFERENCE TARGETS ---
+\node[card=VioletStroke, minimum width=6.65cm, minimum height=4.22cm] (fb2) at (10.55, -9.46) {};
+\node[pill=VioletBadge, anchor=north west] at ($(fb2.north west)+(0.20,-0.18)$) {B $\cdot$ FROZEN $A^*$ TARGETS};
+\node[anchor=north east] at ($(fb2.north east)+(-0.18,-0.14)$) {\includegraphics[width=0.86cm]{icons/reference.png}};
+\node[anchor=north west, font=\scriptsize, text=TextDark, text width=6.15cm] at ($(fb2.north west)+(0.22,-1.08)$) {
+    \textbf{\textcolor{VioletBadge}{SHA-256 Verified Reference Curves}} (\texttt{controller.py})\\[3pt]
+    Inflates frozen $A^*$ dev-set prompt medians by $\alpha{=}0.15$:\\
+    $g^{\mathrm{target}}_i = (1+\alpha)\,g^{\mathrm{ref}}_i,\qquad z^{\mathrm{target}}_i = (1+\alpha)\,z^{\mathrm{ref}}_i$\\[5pt]
+    Normalized deficits ($\varepsilon{=}10^{-6}$):\\
+    $e^g_{p,i} = \dfrac{g^{\mathrm{target}}_i - g_{p,i}}{g^{\mathrm{target}}_i + \varepsilon},\qquad
+     e^z_{p,i} = \dfrac{z^{\mathrm{target}}_i - z_{p,i}}{z^{\mathrm{target}}_i + \varepsilon}$
+};
+
+% --- FB STAGE C: PROPORTIONAL UPDATE & SCHEDULE WINDOW ---
+\node[card=CoralStroke, minimum width=8.75cm, minimum height=4.22cm] (fb3) at (18.95, -9.46) {};
+\node[pill=CoralBadge, anchor=north west] at ($(fb3.north west)+(0.20,-0.18)$) {C $\cdot$ PROPORTIONAL UPDATE \& SCHEDULE};
+\node[anchor=north east] at ($(fb3.north east)+(-0.18,-0.14)$) {\includegraphics[width=0.84cm]{icons/controller.png}};
+
+\node[anchor=north west, font=\scriptsize, text=TextDark, text width=4.75cm] at ($(fb3.north west)+(0.22,-1.12)$) {
+    \textbf{\textcolor{CoralBadge}{One-Step-Delayed Control Law}}\\[4pt]
+    $e^D_{p,i} = \begin{cases} e^g_{p,i}, & i < 10 \\ \max(e^g_{p,i},\, e^z_{p,i}), & i \ge 10 \end{cases}$\\[6pt]
+    $\rho_{p,i+1} = \mathrm{clip}\!\left(\rho_{p,i} + k_D\, e^D_{p,i},\; 0,\; 1\right)$\\[5pt]
+    {\color{TextMuted}Frozen $B^*$: $\rho_{p,0}{=}0.55,\; k_D{=}0.08,\; \alpha{=}0.15$}
+};
+
+% Mini inline TikZ schedule plot inside FB Stage C (right side, spacious top labels)
+\begin{scope}[shift={(19.82, -11.08)}]
+    \fill[CanvasBg, rounded corners=4pt] (-0.15,-0.26) rectangle (3.38, 2.08);
+    \draw[BorderLight, line width=0.6pt, rounded corners=4pt] (-0.15,-0.26) rectangle (3.38, 2.08);
+    \node[anchor=north west, font=\sffamily\bfseries\tiny, text=TextMuted] at (-0.05, 2.02) {Pollution Cap $q^{\mathrm{cap}}_i$ \& Windows};
+    % shaded zones
+    \fill[AmberFill] (0.15, 0.15) rectangle (0.78, 1.56);
+    \fill[CoralFill!75!white] (0.78, 0.15) rectangle (1.98, 1.56);
+    \fill[EmeraldFill] (1.98, 0.15) rectangle (3.18, 1.56);
+    % axes
+    \draw[->, TextMuted, line width=0.6pt] (0.15, 0.15) -- (3.24, 0.15);
+    \draw[->, TextMuted, line width=0.6pt] (0.15, 0.15) -- (0.15, 1.64);
+    % cap curve + dashed B* adaptation (comfortably below zone labels)
+    \draw[AmberStroke, line width=1.15pt] (0.15, 1.08) -- (1.08, 1.08) -- (1.98, 0.15) -- (3.18, 0.15);
+    \draw[CoralStroke, line width=1.05pt, dashed] (0.15, 0.72) .. controls (0.68, 0.94) and (1.28, 0.84) .. (1.98, 0.15);
+    % vertical markers
+    \draw[VioletStroke, dotted, line width=0.8pt] (0.78, 0.15) -- (0.78, 1.56);
+    \draw[EmeraldStroke, dotted, line width=0.8pt] (1.98, 0.15) -- (1.98, 1.56);
+    % tiny labels
+    \node[font=\sffamily\tiny, text=TextMuted] at (0.15, -0.04) {0};
+    \node[font=\sffamily\tiny\bfseries, text=VioletBadge] at (0.78, -0.04) {10};
+    \node[font=\sffamily\tiny\bfseries, text=EmeraldBadge] at (1.98, -0.04) {30};
+    \node[font=\sffamily\tiny, text=TextMuted] at (3.12, -0.04) {49};
+    \node[font=\sffamily\tiny\bfseries, text=AmberBadge] at (0.46, 1.38) {$e^g$};
+    \node[font=\sffamily\tiny\bfseries, text=CoralBadge] at (1.38, 1.38) {$\max(e^g,e^z)$};
+    \node[font=\sffamily\tiny\bfseries, text=EmeraldBadge] at (2.58, 0.86) {$q{=}0$};
+\end{scope}
+
+% ================= BOTTOM VERIFIED EVIDENCE BAR =================
+\node[card=EmeraldStroke, fill=EmeraldFill, minimum width=23.75cm, minimum height=0.92cm] (evbar) at (11.90, -12.82) {};
+\node[anchor=west, font=\sffamily\bfseries\footnotesize, text=EmeraldBadge] at ($(evbar.west)+(0.32,0)$)
+    {COCO-Test-500 Evidence ($500 \times 8$ images, 10k bootstraps):};
+\node[anchor=east, font=\sffamily\scriptsize, text=TextDark] at ($(evbar.east)+(-0.32,0)$)
+    {\textbf{DINO Diversity} $+0.001101$ (95\% CI $>0$) $\;\cdot\;$ \textbf{CLIPScore \& HPSv2.1} 1\% Non-Inferior $\;\cdot\;$ \textbf{Runtime} $+0.53\%$ (0 extra UNet calls)};
+
+% ================= ARROWS (ZERO CROSSING, CLEAN HORIZONTAL CHANNELS) =================
+% Forward track
+\draw[flow=CobaltStroke] (inputs.east) -- (anneal.west |- inputs.east);
+\draw[flow=AmberStroke] (anneal.east) -- (unet.west);
+\draw[flow=IndigoStroke] (unet.east) -- (ddim.west);
+\draw[flow=TealStroke] (ddim.east) -- (output.west |- ddim.east);
+
+% Channel 1 (lower bus, y=-5.88): UNet -> Online Diversity Signals (enters cleanly above fb1, avoiding pill!)
+\draw[flow=EmeraldStroke] ($(unet.south)+(0,0)$) -- ++(0,-1.52) -| ($(fb1.north)+(0,0)$);
+\node[elabel, text=EmeraldBadge] at (9.45, -5.88) {read $\Delta\epsilon_i,\; \hat{x}_{0,i}$ (zero rerun)};
+
+% Feedback stages left-to-right
+\draw[flow=EmeraldStroke] (fb1.east) -- (fb2.west);
+\draw[flow=VioletStroke] (fb2.east) -- (fb3.west);
+
+% Channel 2 (upper bus, y=-5.15): FB3 -> Anneal (one-step delay back to step i+1, strictly above Channel 1!)
+\draw[dflow=CoralStroke] ($(fb3.north)+(3.25,0)$) -- ++(0,2.20) -| ($(anneal.south)+(0,0)$);
+\node[elabel, text=CoralBadge] at (16.45, -5.15) {one-step delay: $\rho_{p,i+1} \rightarrow$ step $i{+}1$};
+
+\end{tikzpicture}
+\end{document}
