@@ -3,9 +3,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-  <img alt="Feedback-CADS: Training-free closed-loop condition annealing for Stable Diffusion v1.5" src="assets/banner-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/orbit-nomad/feedback-cads/blob/assets/banner-dark.svg?raw=true">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/orbit-nomad/feedback-cads/blob/assets/banner-light.svg?raw=true">
+  <img alt="Feedback-CADS: Training-free closed-loop condition annealing for Stable Diffusion v1.5" src="https://github.com/orbit-nomad/feedback-cads/blob/assets/banner-light.svg?raw=true" width="100%">
 </picture>
 
 <br/>
@@ -314,8 +314,7 @@ The final local delivery audit passed all **77 tests**, reproduced all **10,000 
 ## Repository Structure
 
 ```text
-feedback-cads/
-├── assets/                     # Light/dark README visual assets
+feedback-cads/ (README banners are hosted on the `assets` branch)
 ├── configs/                    # Frozen experiment and evaluation protocols
 ├── data/                       # Hash-frozen COCO-Dev-50 / COCO-Test-500 prompt manifests
 ├── results/                    # Git-friendly numerical evidence & publication figures

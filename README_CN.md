@@ -3,9 +3,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-  <img alt="Feedback-CADS：面向 Stable Diffusion v1.5 的免训练闭环条件退火方法" src="assets/banner-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/orbit-nomad/feedback-cads/blob/assets/banner-dark.svg?raw=true">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/orbit-nomad/feedback-cads/blob/assets/banner-light.svg?raw=true">
+  <img alt="Feedback-CADS：面向 Stable Diffusion v1.5 的免训练闭环条件退火方法" src="https://github.com/orbit-nomad/feedback-cads/blob/assets/banner-light.svg?raw=true" width="100%">
 </picture>
 
 <br/>
@@ -314,8 +314,7 @@ python scripts/feedback_cads_cli.py data build-coco-splits
 ## 仓库结构
 
 ```text
-feedback-cads/
-├── assets/                     # 适配浅色/深色主题的 README 视觉资源
+feedback-cads/（README 横幅资源独立托管于 `assets` 分支）
 ├── configs/                    # 冻结的实验与评测协议配置
 ├── data/                       # 哈希冻结的 COCO-Dev-50 / COCO-Test-500 提示词清单
 ├── results/                    # 适配 Git 的数值证据包与论文级图表
