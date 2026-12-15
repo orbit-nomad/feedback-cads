@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Feedback-CADS: Training-free closed-loop condition annealing for Stable Diffusion v1.5">
+  <defs>
+    <linearGradient id="bgLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="82%" cy="32%" r="42%">
+      <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowTeal" cx="68%" cy="78%" r="36%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#164E8A"/>
+      <stop offset="50%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#7C5CBF"/>
+    </linearGradient>
+    <linearGradient id="curveBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#164E8A"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="curveTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="areaFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.01"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94A3B8" fill-opacity="0.22"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="1198" height="298" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Background -->
+    <rect width="1200" height="300" fill="url(#bgLight)"/>
+    <rect width="1200" height="300" fill="url(#dotGrid)"/>
+    <rect width="1200" height="300" fill="url(#glowBlue)"/>
+    <rect width="1200" height="300" fill="url(#glowTeal)"/>
+
+    <!-- Left subtle accent strip -->
+    <rect x="0" y="0" width="6" height="300" fill="url(#accentBar)"/>
+
+    <!-- Right-side scientific closed-loop visual panel -->
+    <g transform="translate(718, 34)">
+      <!-- Panel card -->
+      <rect x="0" y="0" width="440" height="232" rx="14" fill="#FFFFFF" fill-opacity="0.82" stroke="#CBD5E1" stroke-width="1"/>
+
+      <!-- Shaded clean-condition region (steps 30-49) -->
+      <rect x="278" y="34" width="138" height="162" rx="4" fill="#F1F5F9" fill-opacity="0.85"/>
+      <line x1="278" y1="34" x2="278" y2="196" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="347" y="114" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748B">Steps 30–49</text>
+      <text x="347" y="130" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#94A3B8">q = 0 (clean)</text>
+
+      <!-- Axes -->
+      <line x1="34" y1="196" x2="416" y2="196" stroke="#CBD5E1" stroke-width="1.2"/>
+      <line x1="34" y1="34" x2="34" y2="196" stroke="#CBD5E1" stroke-width="1.2"/>
+
+      <!-- Horizontal reference guides -->
+      <line x1="34" y1="76" x2="416" y2="76" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3 5"/>
+      <line x1="34" y1="116" x2="416" y2="116" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3 5"/>
+      <line x1="34" y1="156" x2="416" y2="156" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3 5"/>
+
+      <!-- Target reference curve (purple dashed) -->
+      <path d="M 38 158 C 72 95, 118 68, 178 62 C 245 57, 325 56, 412 56" fill="none" stroke="#7C5CBF" stroke-width="2.2" stroke-dasharray="6 4"/>
+
+      <!-- Adaptive rho IQR band -->
+      <path d="M 38 122 C 95 104, 178 78, 278 46 L 278 86 C 178 106, 95 122, 38 122 Z" fill="url(#areaFill)"/>
+
+      <!-- Adaptive rho curve (deep blue) -->
+      <path d="M 38 122 C 95 112, 178 92, 278 66" fill="none" stroke="url(#curveBlue)" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Fixed A* baseline (gray dashed) -->
+      <line x1="38" y1="122" x2="278" y2="122" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 4"/>
+
+      <!-- Actual pollution q(t) curve (teal, drops cleanly to 0 at step 30) -->
+      <path d="M 38 122 C 74 108, 118 118, 172 142 C 220 163, 255 186, 278 195 L 412 195" fill="none" stroke="url(#curveTeal)" stroke-width="2.8" stroke-linecap="round"/>
+
+      <!-- Feedback loop indicator dots -->
+      <circle cx="38" cy="122" r="4" fill="#164E8A"/>
+      <circle cx="158" cy="98" r="4" fill="#1D4ED8"/>
+      <circle cx="278" cy="66" r="4.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5"/>
+      <circle cx="278" cy="195" r="4.5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5"/>
+
+      <!-- Panel header -->
+      <text x="18" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.4" fill="#334155">CLOSED-LOOP ANNEALING DYNAMICS</text>
+
+      <!-- Legend row -->
+      <g transform="translate(38, 214)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#475569">
+        <line x1="0" y1="-3.5" x2="14" y2="-3.5" stroke="#164E8A" stroke-width="2.8" stroke-linecap="round"/>
+        <text x="20" y="0">Adaptive ρ</text>
+
+        <line x1="92" y1="-3.5" x2="106" y2="-3.5" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round"/>
+        <text x="112" y="0">Pollution q</text>
+
+        <line x1="188" y1="-3.5" x2="202" y2="-3.5" stroke="#7C5CBF" stroke-width="2.2" stroke-dasharray="4 3"/>
+        <text x="208" y="0">Target D*</text>
+
+        <line x1="274" y1="-3.5" x2="288" y2="-3.5" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <text x="294" y="0">Fixed A*</text>
+      </g>
+    </g>
+
+    <!-- Left-side Typography -->
+    <g transform="translate(52, 48)">
+      <!-- Eyebrow pill -->
+      <rect x="0" y="0" width="336" height="28" rx="14" fill="#E0EEFF" stroke="#BFDBFE" stroke-width="1"/>
+      <circle cx="16" cy="14" r="4" fill="#164E8A"/>
+      <text x="28" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#164E8A">TRAINING-FREE · CLOSED-LOOP · SD v1.5</text>
+
+      <!-- Main title -->
+      <text x="0" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.6" fill="#0F172A">Feedback-CADS</text>
+
+      <!-- Subtitle -->
+      <text x="2" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500" fill="#334155">Closed-Loop Condition Annealing for Diverse Diffusion Sampling</text>
+      <text x="2" y="159" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#64748B">Adapts condition-noise strength online from within-prompt diversity with zero extra UNet passes.</text>
+
+      <!-- Bottom key metric chips -->
+      <g transform="translate(0, 184)">
+        <rect x="0" y="0" width="164" height="32" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="14" y="20.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#15803D">DINO +0.001101</text>
+        <text x="124" y="20.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#64748B">vs A*</text>
+
+        <rect x="176" y="0" width="176" height="32" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="190" y="20.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#164E8A">50 UNet Passes</text>
+        <text x="296" y="20.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#64748B">+0.53%</text>
+
+        <rect x="364" y="0" width="192" height="32" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="378" y="20.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0D9488">1% NI Preserved</text>
+        <text x="488" y="20.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#64748B">CLIP/HPS</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Outer subtle frame -->
+  <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="16" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+</svg>
