@@ -23,13 +23,13 @@
 </p>
 
 <p>
-  <a href="#核心亮点">核心亮点</a> &nbsp;·&nbsp;
-  <a href="#主要实验结果">主要实验结果</a> &nbsp;·&nbsp;
-  <a href="#方法原理">方法原理</a> &nbsp;·&nbsp;
-  <a href="#结果可视化">结果可视化</a> &nbsp;·&nbsp;
-  <a href="#快速开始">快速开始</a> &nbsp;·&nbsp;
-  <a href="#复现与命令行工具">复现与 CLI</a> &nbsp;·&nbsp;
-  <a href="#引用">引用</a>
+  <a href="#-核心亮点">核心亮点</a> &nbsp;·&nbsp;
+  <a href="#-主要实验结果">主要实验结果</a> &nbsp;·&nbsp;
+  <a href="#️-方法原理">方法原理</a> &nbsp;·&nbsp;
+  <a href="#️-结果可视化">结果可视化</a> &nbsp;·&nbsp;
+  <a href="#-快速开始">快速开始</a> &nbsp;·&nbsp;
+  <a href="#️-复现与命令行工具">复现与 CLI</a> &nbsp;·&nbsp;
+  <a href="#-引用">引用</a>
 </p>
 
 </div>
@@ -45,7 +45,7 @@
 
 ---
 
-## 核心亮点
+## ✨ 核心亮点
 
 <table>
   <tr>
@@ -72,7 +72,7 @@
 
 ---
 
-## 主要实验结果
+## 📊 主要实验结果
 
 预注册正式评测基于 **500 条留出 MS-COCO 文本描述**、**每条提示词生成 8 张候选图像**（4 种方法共 16,000 张图像）、配对潜变量与条件噪声种子，以及 **10,000 次提示词级成对自助法重采样**。
 
@@ -112,7 +112,7 @@
 
 ---
 
-## 方法原理
+## 🏗️ 方法原理
 
 不同于对所有提示词使用固定条件噪声强度 $`\rho`$ 的开环策略，Feedback-CADS 在现有批处理 SD v1.5 前向传播中在线计算组内多样性信号，并通过**一步延迟的比例控制器**动态更新下一步噪声强度 $`\rho`$。
 
@@ -161,7 +161,7 @@ e^g_{p,i}, & \text{潜变量控制尚未启用阶段}, \\
 
 ---
 
-## 结果可视化
+## 🖼️ 结果可视化
 
 点击任意图片可打开矢量/高清 PDF 版本；完整图注与图表质检记录归档于 [`results/publication/project_figures/`](results/publication/project_figures/)。
 
@@ -197,7 +197,7 @@ e^g_{p,i}, & \text{潜变量控制尚未启用阶段}, \\
 
 ---
 
-## 快速开始
+## 🚀 快速开始
 
 ### 1. 轻量级验证（仅需 CPU，无需下载模型与图像归档）
 
@@ -278,7 +278,7 @@ python scripts/feedback_cads_cli.py data build-coco-splits
 
 ---
 
-## 复现与命令行工具
+## ⚙️ 复现与命令行工具
 
 所有实验阶段均通过统一入口 [`scripts/feedback_cads_cli.py`](scripts/feedback_cads_cli.py) 编排。分阶段完整命令、确认门控（confirmation gates）及预期产物详见 [`REPRODUCE.md`](REPRODUCE.md)。
 
@@ -307,7 +307,7 @@ python scripts/feedback_cads_cli.py data build-coco-splits
 
 ---
 
-## 仓库结构
+## 📂 仓库结构
 
 ```text
 feedback-cads/
@@ -331,7 +331,7 @@ feedback-cads/
 
 ---
 
-## 引用
+## 📚 引用
 
 Feedback-CADS 基于 Sadat 等人于 ICLR 2024 提出的 Condition-Annealed Diffusion Sampler（CADS）：
 
@@ -351,7 +351,7 @@ Feedback-CADS 项目专属的 BibTeX 引用条目将在对应论文或技术报�
 
 ---
 
-## 开源协议
+## 📜 开源协议
 
 本项目代码与文档基于 [MIT License](LICENSE) 开源发布。第三方模型权重与数据集仍受其各自上游许可协议约束，详见 [`THIRD_PARTY.md`](THIRD_PARTY.md)。
 
