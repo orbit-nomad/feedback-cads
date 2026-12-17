@@ -23,13 +23,13 @@
 </p>
 
 <p>
-  <a href="#highlights">Highlights</a> &nbsp;·&nbsp;
-  <a href="#main-results">Main Results</a> &nbsp;·&nbsp;
-  <a href="#method">Method</a> &nbsp;·&nbsp;
-  <a href="#visual-overview">Visual Overview</a> &nbsp;·&nbsp;
-  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
-  <a href="#reproduction-and-cli">Reproduction &amp; CLI</a> &nbsp;·&nbsp;
-  <a href="#citation">Citation</a>
+  <a href="#-highlights">Highlights</a> &nbsp;·&nbsp;
+  <a href="#-main-results">Main Results</a> &nbsp;·&nbsp;
+  <a href="#️-method">Method</a> &nbsp;·&nbsp;
+  <a href="#️-visual-overview">Visual Overview</a> &nbsp;·&nbsp;
+  <a href="#-quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="#️-reproduction-and-cli">Reproduction &amp; CLI</a> &nbsp;·&nbsp;
+  <a href="#-citation">Citation</a>
 </p>
 
 </div>
@@ -45,7 +45,7 @@ Built on the [Condition-Annealed Diffusion Sampler (CADS, ICLR 2024)](https://op
 
 ---
 
-## Highlights
+## ✨ Highlights
 
 <table>
   <tr>
@@ -72,7 +72,7 @@ Built on the [Condition-Annealed Diffusion Sampler (CADS, ICLR 2024)](https://op
 
 ---
 
-## Main Results
+## 📊 Main Results
 
 The preregistered evaluation covers **500 held-out MS-COCO captions**, **8 candidate images per prompt** (16,000 images across 4 methods), paired latent/condition seeds, and **10,000 prompt-level paired bootstrap replicates**.
 
@@ -112,7 +112,7 @@ Exact tables, all 2,000 method-prompt measurements, bootstrap records, parameter
 
 ---
 
-## Method
+## 🏗️ Method
 
 Rather than applying a fixed condition-noise strength $`\rho`$ to every prompt, Feedback-CADS observes within-prompt diversity online from the existing batched SD v1.5 forward pass and adjusts $`\rho`$ via a one-step-delayed proportional controller.
 
@@ -161,7 +161,7 @@ Here $`q^{\mathrm{cap}}_i`$ is the fixed condition-pollution cap schedule, $`g_{
 
 ---
 
-## Visual Overview
+## 🖼️ Visual Overview
 
 Click any figure to open its vector/high-resolution PDF. Full publication legends and figure QA notes are archived in [`results/publication/project_figures/`](results/publication/project_figures/).
 
@@ -197,7 +197,7 @@ Across `COCO-Test-500`, the controller adapts $`\rho`$ per prompt while tracking
 
 ---
 
-## Quick Start
+## 🚀 Quick Start
 
 ### 1. Lightweight Verification (CPU-Only, No Weights Needed)
 
@@ -278,7 +278,7 @@ python scripts/feedback_cads_cli.py data build-coco-splits
 
 ---
 
-## Reproduction and CLI
+## ⚙️ Reproduction and CLI
 
 All stages are orchestrated through a single public entry point: [`scripts/feedback_cads_cli.py`](scripts/feedback_cads_cli.py). Full stage-by-stage commands, confirmation gates, and expected artifacts are documented in [`REPRODUCE.md`](REPRODUCE.md).
 
@@ -307,7 +307,7 @@ The final local delivery audit passed all **77 tests**, reproduced all **10,000 
 
 ---
 
-## Repository Structure
+## 📂 Repository Structure
 
 ```text
 feedback-cads/
@@ -331,7 +331,7 @@ feedback-cads/
 
 ---
 
-## Citation
+## 📚 Citation
 
 Feedback-CADS builds on the Condition-Annealed Diffusion Sampler introduced by Sadat et al. at ICLR 2024:
 
@@ -351,7 +351,7 @@ A project-specific Feedback-CADS citation will be added here upon release of the
 
 ---
 
-## License
+## 📜 License
 
 Project code and documentation are released under the [MIT License](LICENSE). Third-party model checkpoints and datasets remain governed by their respective upstream terms; see [`THIRD_PARTY.md`](THIRD_PARTY.md).
 
